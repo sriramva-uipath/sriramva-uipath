@@ -1,0 +1,66 @@
+STEP 12: April 2026 — App Insights Per-Service Per-Table Cost Breakdown
+================================================================================
+Period: 2026-04-01 → 2026-04-30 (Actual cost, EUR)
+Workspaces analyzed: 403
+Total billable GB:   408237.40
+Total cost:          EUR 698170.74
+Unique services:     3454
+
+TOP 30 SERVICES (cloud_RoleName) by April cost:
+--------------------------------------------------------------------------------------------------------------
+Rank  Service                                                     BilledGB     Cost (EUR)  Top tables (cost share)
+--------------------------------------------------------------------------------------------------------------
+  1.  workflow                                                  71923.90    EUR 112832.52  Requests: 85%, Dependencies: 15%
+  2.  UiPath.Robot                                              15892.65     EUR 24675.29  Dependencies: 82%, Requests: 18%
+  3.  empty                                                     11816.57     EUR 19131.92  Requests: 100%
+  4.  plt-prd-tms-ne-01-v2-apim North Europe                    10575.97     EUR 14135.89  Traces: 43%, Requests: 30%, Dependencies: 27%
+  5.  identity-service                                           4783.69     EUR 13759.97  Traces: 75%, Dependencies: 21%, Requests: 3%
+  6.  plt-prd-tms-eus-01-v2-apim East US                         9913.57     EUR 13250.52  Traces: 44%, Requests: 30%, Dependencies: 26%
+  7.  plt-prd-tms-eus-02-apim East US                            9785.25     EUR 13079.00  Traces: 44%, Requests: 30%, Dependencies: 26%
+  8.  <empty>                                                    5441.69     EUR 12561.04  Traces: 36%, Dependencies: 30%, Exceptions: 21%
+  9.  default.exchange-sync                                      7160.99     EUR 12116.48  Dependencies: 79%, Traces: 18%, Metrics: 2%
+ 10.  ao-governance                                              4470.62      EUR 8936.31  Traces: 57%, Exceptions: 33%, Requests: 7%
+ 11.  identity-service-prd-ne-01                                 5338.50      EUR 8214.48  Traces: 64%, Requests: 31%, Metrics: 3%
+ 12.  default.tweedle                                            4274.11      EUR 7269.55  Requests: 100%
+ 13.  entity-runtime-prod-eastus                                 4367.96      EUR 6581.80  Traces: 96%, Requests: 4%, Dependencies: 0%
+ 14.  identity-service-prd-eus-01                                4224.91      EUR 6500.98  Traces: 63%, Requests: 27%, Metrics: 6%
+ 15.  default.api                                                2944.89      EUR 5459.16  Dependencies: 59%, Traces: 30%, Requests: 7%
+ 16.  uipath-cm-platform.exchange-sync                           3305.27      EUR 5155.24  Dependencies: 82%, Traces: 16%, Metrics: 2%
+ 17.  entity-runtime-prod-northeu                                3258.63      EUR 4910.22  Traces: 96%, Requests: 3%, Dependencies: 1%
+ 18.  UiPath.LLMOps.TracesRuntime-staging-westeurope             1897.24      EUR 4852.25  Dependencies: 53%, Requests: 22%, Metrics: 19%
+ 19.  tv-prd-ne-consumerfunc                                     2070.91      EUR 4758.76  Dependencies: 63%, Metrics: 24%, Traces: 13%
+ 20.  tv-stg-ne-consumerfunc                                     1856.51      EUR 4748.09  Dependencies: 64%, Metrics: 36%, PerformanceCounters: 0%
+ 21.  default.mls-cv-worker                                      2701.45      EUR 4551.23  Dependencies: 76%, Requests: 20%, Metrics: 3%
+ 22.  Web                                                        1130.22      EUR 4513.02  Traces: 68%, Dependencies: 25%, Requests: 6%
+ 23.  studioweb-backend                                          3043.25      EUR 4504.52  Dependencies: 50%, Traces: 33%, Requests: 13%
+ 24.  UiPath.LLMOps.TracesRuntime-prod-westeurope                1816.39      EUR 4173.90  Dependencies: 40%, Metrics: 23%, Traces: 20%
+ 25.  paid.eus2.orch0                                            3013.97      EUR 4076.92  Requests: 51%, Dependencies: 25%, Traces: 22%
+ 26.  tv-prd-ne-producerfunc                                     1711.80      EUR 3933.55  Dependencies: 57%, Traces: 40%, Metrics: 4%
+ 27.  du-events                                                  2279.38      EUR 3924.93  Requests: 54%, Traces: 35%, Metrics: 7%
+ 28.  plt-prd-tms-jaea-01-apim Japan East                        2892.48      EUR 3866.10  Traces: 45%, Requests: 29%, Dependencies: 26%
+ 29.  apollo                                                     2487.03      EUR 3859.22  Dependencies: 67%, Traces: 21%, Exceptions: 7%
+ 30.  authorization-service-stg-we-01                            2411.19      EUR 3796.12  Traces: 82%, Dependencies: 13%, Requests: 3%
+--------------------------------------------------------------------------------------------------------------
+
+PER TABLE TOTAL April cost:
+----------------------------------------------------------------------
+Rank  Table                                   BilledGB     Cost (EUR)
+----------------------------------------------------------------------
+  1.  AppRequests                          141739.17    EUR 227362.08
+  2.  AppDependencies                      122322.83    EUR 214900.65
+  3.  AppTraces                            118027.71    EUR 203729.68
+  4.  AppMetrics                            16097.71     EUR 30895.23
+  5.  AppExceptions                          6489.99     EUR 14160.17
+  6.  AppPerformanceCounters                 3324.99      EUR 6738.00
+  7.  AppBrowserTimings                       124.16       EUR 201.25
+  8.  AppPageViews                            108.66       EUR 177.15
+  9.  AppAvailabilityResults                    2.07         EUR 6.28
+ 10.  AppSystemEvents                           0.11         EUR 0.26
+----------------------------------------------------------------------
+
+METHODOLOGY
+--------------------------------------------------------------------------------
+1. Per-LAWS KQL query (April 2026): union across App* tables, sum _BilledSize by AppRoleName x SourceTable.
+2. Workspace effective rate = WorkspaceCost_EUR / totalGB observed in KQL. Per-row cost = GB * rate.
+3. Service column = AppRoleName (= cloud_RoleName). Empty / unknown values preserved.
+4. Workspaces where the KQL query failed are excluded from this breakdown — see step8_errors.log.

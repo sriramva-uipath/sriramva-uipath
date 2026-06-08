@@ -1,0 +1,65 @@
+set query_results_cache_max_age = time(2h);
+
+let q4Months = dynamic(['2025-11', '2025-12', '2026-01']);
+let q1Months = dynamic(['2026-02', '2026-03', '2026-04']);
+
+let allMonths = array_concat(q4Months, q1Months);
+let timeStart = todatetime(strcat(tostring(allMonths[0]), '-01'));
+let timeEnd   = datetime_add('month', 1, todatetime(strcat(tostring(allMonths[array_length(allMonths) - 1]), '-01')));
+
+let azureCosts =
+    AzureCostsOverview(costMetric="amortized", startTime=timeStart, endTime=timeEnd, exportOrigin="commercial")
+    | where PublisherType != "Marketplace"
+    | project Date, STD_Project, STD_Cost
+    | extend M = format_datetime(startofmonth(Date), 'yyyy-MM')
+    | extend Project = iff(isempty(STD_Project), "Not set", STD_Project)
+    | summarize Cost = sum(todouble(STD_Cost)) by Project, M;
+
+let awsCosts =
+    AWSCostsOverview(costMetric="amortized", startTime=timeStart, endTime=timeEnd)
+    | where BillingEntity != "AWS Marketplace"
+    | project Date, STD_Project, STD_Cost
+    | extend M = format_datetime(startofmonth(Date), 'yyyy-MM')
+    | extend Project = iff(isempty(STD_Project), "Not set", STD_Project)
+    | summarize Cost = sum(todouble(STD_Cost)) by Project, M;
+
+let gcpCosts =
+    GCPCostsOverview(costMetric="amortized", startTime=timeStart, endTime=timeEnd)
+    | where SellerName == "Google" or ServiceDescription == "Compute Engine"
+    | project Date, STD_Project, STD_Cost
+    | extend M = format_datetime(startofmonth(Date), 'yyyy-MM')
+    | extend Project = iff(isempty(STD_Project), "Not set", STD_Project)
+    | summarize Cost = sum(todouble(STD_Cost)) by Project, M;
+
+let monthly = materialize(
+    union azureCosts, awsCosts, gcpCosts
+    | where M in (allMonths)
+    | summarize MonthCost = round(sum(Cost), 0) by Project, M
+);
+
+let monthMatrix = monthly | evaluate pivot(M, sum(MonthCost), Project);
+
+let quarterly = monthly
+| summarize
+    Q4Total = round(sumif(MonthCost, M in (q4Months)), 0),
+    Q1Total = round(sumif(MonthCost, M in (q1Months)), 0)
+    by Project
+| where Q4Total != 0 or Q1Total != 0;
+
+monthMatrix
+| join kind=inner quarterly on Project
+| project-away Project1
+| extend
+    ['Q4 2026'] = Q4Total,
+    ['Q1 2027'] = Q1Total,
+    Variance    = Q1Total - Q4Total,
+    ['%']       = iff(Q4Total > 0, round((Q1Total - Q4Total) / Q4Total * 100.0, 1), real(null))
+| extend
+    ['Q4 2026 Per day'] = Q4Total / 92.0,
+    ['Q1 2027 Per Day'] = Q1Total / 89.0
+| extend
+    PerDayVariance = ['Q4 2026 Per day'] - ['Q1 2027 Per Day']
+| extend
+    ['PerDay%'] = iff(['Q4 2026 Per day'] > 0, round(PerDayVariance / ['Q4 2026 Per day'] * 100.0, 1), real(null))
+| project-away Q4Total, Q1Total
+| order by PerDayVariance desc

@@ -1,0 +1,31 @@
+STEP 4: Final Summary
+=====================
+
+Total LAWS in CSV:                  1137
+Total cost (Mar):                   $356,764.66
+
+LAWS with App Insights:             211  ($198,078.26)
+LAWS without App Insights:          926  ($158,686.40)
+% cost from non-App-Insights LAWS:  44.5%
+
+Top 20 LAWS without App Insights by cost:
+   1. orch-prd-svc-eus-01-b-law                                         $3,744.32
+   2. quilr-law                                                         $3,577.27
+   3. uni-alp-test-szn-01-g-law                                         $3,366.91
+   4. sre-prod-synthetics-cus-laws                                      $3,314.50
+   5. sre-prod-synthetics-eaas-laws                                     $3,289.41
+   6. aif-prod-service-eus-laws                                         $3,150.22
+   7. orch-prd-svc-ne-01-b-law                                          $2,676.65
+   8. sre-prod-synthetics-jaw-laws                                      $2,674.89
+   9. shared-alp-svc-we-01-g-law                                        $2,505.81
+  10. shared-prd-svc-eus-01-b-law                                       $2,399.95
+  11. aic-prd-svc-eus-01-b-law                                          $2,349.48
+  12. aic-prd-svc-we-01-b-law                                           $2,235.53
+  13. sre-prod-synthetics-cae-laws                                      $2,179.00
+  14. uni-prd-svc-szn-01-g-law                                          $2,068.04
+  15. sre-prod-synthetics-auc-laws                                      $1,947.37
+  16. shared-prd-svc-ne-01-g-law                                        $1,886.12
+  17. sre-shared-prd-ne-laws                                            $1,880.81
+  18. k8s-paid-c9ffcad3-dbf4-4bca-95b1-cda99ea966b0-laws                $1,834.49
+  19. plt-prd-svc-ne-01-b-law                                           $1,727.91
+  20. uni-prd-svc-uan-01-g-law                                          $1,725.35

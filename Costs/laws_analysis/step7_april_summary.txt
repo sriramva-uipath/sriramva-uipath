@@ -1,0 +1,96 @@
+STEP 7: April 2026 — App Insights LAWS Ingestion Cost Summary
+======================================================================
+Currency: EUR (from Cost Management API)
+Source: Microsoft.OperationalInsights/workspaces resource cost
+Period: 2026-04-01 → 2026-04-30 (Actual cost)
+
+Total App Insights instances:           743
+Unique LAWS linked to App Insights:     592
+  - LAWS WITH April cost data:          455    (EUR 703655.47)
+  - LAWS WITHOUT April cost data:       137    (zero cost or query failed)
+
+App Insights services with non-zero cost: 574
+Total attributed to App Insights:         EUR 703655.47
+
+TOP 30 App Insights services by attributed April cost:
+--------------------------------------------------------------------------------------------------------------
+Rank  AppInsightsName                                       LAWS                                         Shared  Attributed (EUR)
+--------------------------------------------------------------------------------------------------------------
+  1.  Robot                                                 robot-ws                                       1        EUR 148839.02
+  2.  plt-prd-ne-01-appins                                  plt-prd-ne-01-appins-ws                        1         EUR 81745.39
+  3.  plt-prd-ne-01-apim-appins                             plt-prd-ne-01-apim-appins-ws                   1         EUR 55930.81
+  4.  cm-prod-telemetry-eus-appins                          cm-prod-telemetry-eus-laws                     1         EUR 35819.94
+  5.  llmops-prd-app-insights                               llmops-prd-app-insights-ws                     1         EUR 27824.12
+  6.  intsvc-prd-all-ne-appins                              shared-prd-svc-ne-com-01-b-law                 1         EUR 24675.77
+  7.  crpa-prod-orch-global-appinsights                     crpa-prod-orch-global-appinsights-ws           1         EUR 23910.91
+  8.  cm-prod-telemetry-we-appins                           cm-prod-telemetry-we-laws                      1         EUR 20763.59
+  9.  entity-prod-app-insights                              entity-prod-app-insights-ws                    1         EUR 14677.91
+ 10.  dedalp5                                               dedalp5                                        1         EUR 13736.56
+ 11.  llmops-stg-app-insights                               llmops-stg-app-insights-ws                     1         EUR 13650.62
+ 12.  wellsprod                                             wellsprod                                      1          EUR 9209.33
+ 13.  UIAutomation-Runtime                                  uiautomation-runtime-ws                        1          EUR 8302.47
+ 14.  plt-stg-we-01-apim-appins                             plt-stg-we-01-appins-ws                        2          EUR 7986.14
+ 15.  plt-stg-we-01-appins                                  plt-stg-we-01-appins-ws                        2          EUR 7986.14
+ 16.  plt-alp-we-01-apim-appins                             plt-alp-we-01-appins-ws                        2          EUR 7713.38
+ 17.  plt-alp-we-01-appins                                  plt-alp-we-01-appins-ws                        2          EUR 7713.38
+ 18.  llms-prd-appins-we-appins                             llms-prd-appins-we-appins-ws                   1          EUR 7231.53
+ 19.  sandbox101                                            sandbox101                                     1          EUR 5611.80
+ 20.  stw-prod-sw-ne-appins                                 stw-prod-sw-ne-appins-ws                       1          EUR 5496.16
+ 21.  ns-prod-ns-global-appins                              ns-prod-ns-global-appins-ws                    1          EUR 4621.42
+ 22.  ecs-prd-appins-eus-appins                             ecs-prd-appins-eus-laws                        1          EUR 3796.20
+ 23.  intsvc-alp-all-wus-appins                             shared-alp-svc-eus-01-g-law                    1          EUR 3270.02
+ 24.  intsvc-stg-all-we-appins                              shared-stg-svc-ne-01-b-law                     1          EUR 3089.66
+ 25.  sre-prod-synthetics-fc-appins                         sre-prod-synthetics-fc-laws                    1          EUR 3078.28
+ 26.  stdadm-prd-gov-appins                                 stdadm-prd-gov-appins-ws                       1          EUR 3064.80
+ 27.  tdbankprod                                            tdbankprod                                     1          EUR 3033.38
+ 28.  srvless-prd-global-appins                             srvless-prd-global-laws                        1          EUR 2937.35
+ 29.  wellsdev1                                             wellsdev1                                      1          EUR 2823.07
+ 30.  at-prd-global-appins                                  at-prd-global-ws                               1          EUR 2680.67
+--------------------------------------------------------------------------------------------------------------
+
+TOP 30 LAWS (used by App Insights) by April cost:
+--------------------------------------------------------------------------------------------------------------
+Rank  WorkspaceName                               #AppIns  Cost (EUR)        AppInsightsNames
+--------------------------------------------------------------------------------------------------------------
+  1.  robot-ws                                      1     EUR 148839.02    Robot
+  2.  plt-prd-ne-01-appins-ws                       1      EUR 81745.39    plt-prd-ne-01-appins
+  3.  plt-prd-ne-01-apim-appins-ws                  1      EUR 55930.81    plt-prd-ne-01-apim-appins
+  4.  cm-prod-telemetry-eus-laws                    1      EUR 35819.94    cm-prod-telemetry-eus-appins
+  5.  llmops-prd-app-insights-ws                    1      EUR 27824.12    llmops-prd-app-insights
+  6.  shared-prd-svc-ne-com-01-b-law                1      EUR 24675.77    intsvc-prd-all-ne-appins
+  7.  crpa-prod-orch-global-appinsights-ws          1      EUR 23910.91    crpa-prod-orch-global-appinsights
+  8.  du-telemetry-appins-ws                       21      EUR 22986.08    du-prod-du-aue-appins; du-prod-du-cacn-appins; ...
+  9.  cm-prod-telemetry-we-laws                     1      EUR 20763.59    cm-prod-telemetry-we-appins
+ 10.  plt-stg-we-01-appins-ws                       2      EUR 15972.29    plt-stg-we-01-apim-appins; plt-stg-we-01-appins
+ 11.  plt-alp-we-01-appins-ws                       2      EUR 15426.76    plt-alp-we-01-apim-appins; plt-alp-we-01-appins
+ 12.  entity-prod-app-insights-ws                   1      EUR 14677.91    entity-prod-app-insights
+ 13.  dedalp5                                       1      EUR 13736.56    dedalp5
+ 14.  llmops-stg-app-insights-ws                    1      EUR 13650.62    llmops-stg-app-insights
+ 15.  wellsprod                                     1       EUR 9209.33    wellsprod
+ 16.  uiautomation-runtime-ws                       1       EUR 8302.47    UIAutomation-Runtime
+ 17.  llms-prd-appins-we-appins-ws                  1       EUR 7231.53    llms-prd-appins-we-appins
+ 18.  sandbox101                                    1       EUR 5611.80    sandbox101
+ 19.  stw-prod-sw-ne-appins-ws                      1       EUR 5496.16    stw-prod-sw-ne-appins
+ 20.  ns-prod-ns-global-appins-ws                   1       EUR 4621.42    ns-prod-ns-global-appins
+ 21.  llmops-alp-app-insights-ws                    3       EUR 4309.46    llmops-alp-app-insights; llmops-internal-tool; ...
+ 22.  ecs-prd-appins-eus-laws                       1       EUR 3796.20    ecs-prd-appins-eus-appins
+ 23.  du-stg-telemetry-appins-ws                    5       EUR 3283.57    du-stg-du-eus-appins; du-stg-du-we-appins; du-s...
+ 24.  shared-alp-svc-eus-01-g-law                   1       EUR 3270.02    intsvc-alp-all-wus-appins
+ 25.  du-alpha-telemetry-appins-ws                  4       EUR 3225.08    uni-alp-szn-du-ais; uni-alp-we-du-ais; du-alpha...
+ 26.  shared-stg-svc-ne-01-b-law                    1       EUR 3089.66    intsvc-stg-all-we-appins
+ 27.  sre-prod-synthetics-fc-laws                   1       EUR 3078.28    sre-prod-synthetics-fc-appins
+ 28.  stdadm-prd-gov-appins-ws                      1       EUR 3064.80    stdadm-prd-gov-appins
+ 29.  tdbankprod                                    1       EUR 3033.38    tdbankprod
+ 30.  srvless-prd-global-laws                       1       EUR 2937.35    srvless-prd-global-appins
+--------------------------------------------------------------------------------------------------------------
+
+METHODOLOGY
+----------------------------------------------------------------------
+1. Source data:
+   - LAWS list & App Insights mapping: step2_app_insights_linked_workspaces.csv (591 unique LAWS)
+   - April 2026 cost: Azure Cost Management Query API per subscription, scope = ResourceType "Microsoft.OperationalInsights/workspaces"
+2. Caveats:
+   - Cost includes ALL meters on the LAWS resource (ingestion, retention, queries). For LAWS, ingestion typically dominates.
+   - 14 of 114 subscriptions failed to return data (subscription not found or RBAC denied).
+   - LAWS shared by multiple App Insights are split equally; for accurate attribution, run a Usage-table KQL query per workspace.
+   - "AttributedCost_EUR" = LAWS cost / number of App Insights pointing at the same LAWS. Sum across all App Insights = total LAWS cost.

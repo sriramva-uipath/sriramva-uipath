@@ -1,0 +1,86 @@
+STEP 20: April 2026 — Event Hub + ADX cost estimate for non-App-Insights LAWS
+================================================================================
+Period: 2026-04-01 → 2026-04-30
+Currency: EUR
+
+SCOPE
+--------------------------------------------------------------------------------
+Non-AppIns LAWS in April cost data:    876    EUR 135222.44
+  Queryable (have customerId):         393    EUR 125259.28    (92.6% of cost)
+  Unqueryable (no Resource Graph access): 483     EUR 9963.16    (mostly customer-dedicated DVTS workspaces)
+
+Direct measurement (queryable only):
+  Total billable GB:                    74969.78
+  Effective current LAWS rate:          EUR 1.671 / GB
+  Extrapolated GB for full set:         80932.90    (using observed rate)
+
+PRICING ASSUMPTIONS (Western Europe list prices, EUR):
+  Event Hub Standard:       EUR 0.036 / GB  (TU + ingress events @ ~1KB avg)
+  Event Hub Premium:        EUR 0.018 / GB  (PU at scale, no per-event charge)
+  ADX low / mid / high:     EUR 0.1 / 0.13 / 0.2 / GB  (compute + cache + storage at scale)
+
+REPLACEMENT COST — direct (queryable 393 LAWS, 74970 GB):
+--------------------------------------------------------------------------------
+  Best case  (EH Premium + ADX €0.10/GB):    EUR 8846.43
+  Mid-range  (EH Standard + ADX €0.13/GB):   EUR 12444.98
+  Worst case (EH Standard + ADX €0.20/GB):   EUR 17692.87
+
+REPLACEMENT COST — extrapolated to full 876 LAWS (80933 GB):
+--------------------------------------------------------------------------------
+  Best case  (EH Premium + ADX €0.10/GB):    EUR 9550.08
+  Mid-range  (EH Standard + ADX €0.13/GB):   EUR 13434.86
+  Worst case (EH Standard + ADX €0.20/GB):   EUR 19100.16
+
+PROJECTED SAVINGS vs current LAWS spend (full set, EUR 135222.44):
+--------------------------------------------------------------------------------
+  Best case:    EUR 125672.36  (92.9% reduction; ratio 14.2x)
+  Mid-range:    EUR 121787.58  (90.1% reduction; ratio 10.1x)
+  Worst case:   EUR 116122.28  (85.9% reduction; ratio 7.1x)
+
+ANNUALIZED SAVINGS (mid-range scenario × 12):  EUR 1461450.94
+
+CAVEATS:
+--------------------------------------------------------------------------------
+1. Event Hub pricing assumes ~1 KB average event size. Larger events shift cost
+   from "ingress events" charge to "throughput unit" charge — net per-GB cost
+   for Standard tier moves toward €0.01-€0.04/GB depending on size.
+2. ADX pricing range reflects cluster utilization. Small clusters running 24/7
+   with low data volume have HIGHER per-GB cost than the figures above.
+   Conversely, large clusters with reservations achieve much lower cost.
+3. Many of these LAWS are very small (<1 GB/month). For a workspace ingesting
+   only a few hundred MB, an ADX cluster (minimum ~€1,000/month) is wasteful.
+   Realistic plan: consolidate small LAWS into a SHARED ADX cluster.
+4. Ingestion-only — does NOT include retention beyond default. LAWS default
+   retention is 31 days; ADX hot cache is typically 31 days. Cold storage
+   in ADX is much cheaper (€0.018/GB/month) than LAWS archive.
+5. Excludes data transformation (function apps, Azure Functions, KQL update
+   policies). Some workloads need light transformation between EH → ADX.
+6. Excludes egress costs if Event Hub and ADX are in different regions.
+7. Does NOT model retention/archive: long retention shifts the comparison
+   strongly in ADX favor (LAWS archive ≈ €0.022/GB/month vs same in ADX cold).
+
+TOP 20 WORKSPACES BY POTENTIAL SAVINGS (mid scenario):
+--------------------------------------------------------------------------------------------------------------
+Rank  Workspace                                           GB       LAWS €     EH+ADX €      Saved €
+--------------------------------------------------------------------------------------------------------------
+  1.  orch-prd-svc-eus-01-b-law                      2247.1          3300           373          2927
+  2.  uni-alp-test-szn-01-g-law                      1410.0          2961           234          2727
+  3.  sre-prod-synthetics-eaas-laws                  1126.4          2893           187          2706
+  4.  sre-prod-synthetics-cus-laws                   1655.5          2917           275          2642
+  5.  aif-prod-service-eus-laws                      1878.9          2769           312          2457
+  6.  sre-prod-synthetics-jaw-laws                   1033.1          2353           171          2182
+  7.  orch-prd-svc-ne-01-b-law                       1329.9          2354           221          2133
+  8.  shared-alp-svc-we-01-g-law                     1604.5          2253           266          1987
+  9.  shared-prd-svc-eus-01-b-law                    1431.2          2106           238          1868
+ 10.  aic-prd-svc-eus-01-b-law                       1404.3          2066           233          1833
+ 11.  aic-prd-svc-we-01-b-law                        1439.7          2016           239          1777
+ 12.  sre-prod-synthetics-cae-laws                   1086.1          1916           180          1735
+ 13.  uni-prd-svc-szn-01-g-law                        864.5          1814           144          1671
+ 14.  sre-prod-synthetics-auc-laws                    806.4          1714           134          1580
+ 15.  sre-shared-prd-ne-laws                          938.3          1654           156          1498
+ 16.  shared-prd-svc-ne-01-g-law                     1324.4          1687           220          1467
+ 17.  uni-prd-svc-uan-01-g-law                        723.7          1512           120          1392
+ 18.  plt-prd-svc-ne-01-b-law                        1222.8          1559           203          1356
+ 19.  aif-prod-serviceb-we-laws                       754.1          1443           125          1318
+ 20.  orch-prd-svc-ne-com-01-g-law                    817.4          1444           136          1308
+--------------------------------------------------------------------------------------------------------------

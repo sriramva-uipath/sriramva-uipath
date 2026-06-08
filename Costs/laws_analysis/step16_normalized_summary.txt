@@ -1,0 +1,63 @@
+STEP 16: April 2026 — Normalized Service Cost Breakdown
+================================================================================
+Period: 2026-04-01 → 2026-04-30 (Actual cost, EUR)
+Total billable GB: 408237.40
+Total cost:        EUR 698170.74
+Distinct cloud_RoleName values:    3454
+Distinct normalized service names: 1414
+
+TOP 40 NORMALIZED SERVICES by April cost:
+------------------------------------------------------------------------------------------------------------------------
+Rank  NormalizedService                                       BilledGB     Cost (EUR)  #raw  Top tables
+------------------------------------------------------------------------------------------------------------------------
+  1.  workflow                                               71923.90    EUR 112832.52     1  Requests: 85%, Dependencies: 15%
+  2.  plt-tms-apim                                           43148.19     EUR 57985.45    14  Traces: 43%, Requests: 30%, Dependencies: 26%
+  3.  identity-service                                       24724.82     EUR 44608.43    22  Traces: 61%, Requests: 19%, Dependencies: 11%
+  4.  <empty>                                                17258.26     EUR 31692.97     2  Requests: 63%, Traces: 14%, Dependencies: 12%
+  5.  authorization-service                                  16859.81     EUR 27223.57    21  Traces: 62%, Dependencies: 27%, Requests: 8%
+  6.  orch                                                   18545.64     EUR 25398.53    25  Requests: 59%, Dependencies: 24%, Traces: 14%
+  7.  UiPath.Robot                                           15892.65     EUR 24675.29     1  Dependencies: 82%, Requests: 18%
+  8.  authorization-service-weblocalpdp                      11431.46     EUR 17746.07    32  Traces: 82%, Metrics: 13%, Requests: 3%
+  9.  UiPath.LLMOps.TracesRuntime                             6602.38     EUR 15520.22    25  Dependencies: 46%, Requests: 19%, Metrics: 18%
+ 10.  entity-runtime                                          9330.34     EUR 14119.69    11  Traces: 94%, Requests: 3%, Exceptions: 2%
+ 11.  tv-consumerfunc                                         5926.57     EUR 14026.25    10  Dependencies: 63%, Metrics: 30%, Traces: 6%
+ 12.  audit-transfer                                          8410.57     EUR 13041.98    34  Dependencies: 51%, Traces: 38%, Requests: 9%
+ 13.  connection-service                                      7675.42     EUR 12770.86    14  Traces: 84%, Dependencies: 11%, Requests: 3%
+ 14.  default.exchange-sync                                   7160.99     EUR 12116.48     1  Dependencies: 79%, Traces: 18%, Metrics: 2%
+ 15.  tv-producerfunc                                         4302.77     EUR 10130.51    10  Dependencies: 74%, Traces: 21%, Metrics: 5%
+ 16.  ao-governance                                           4470.62      EUR 8936.31     1  Traces: 57%, Exceptions: 33%, Requests: 7%
+ 17.  llm-gateway                                             4039.05      EUR 8371.05    18  Dependencies: 45%, Traces: 43%, Requests: 11%
+ 18.  default.tweedle                                         4274.11      EUR 7269.55     1  Requests: 100%
+ 19.  gallupx                                                 3436.08      EUR 5661.79    14  Requests: 46%, Dependencies: 28%, Traces: 21%
+ 20.  default.api                                             2944.89      EUR 5459.16     1  Dependencies: 59%, Traces: 30%, Requests: 7%
+ 21.  udon                                                    3511.36      EUR 5363.53    14  Traces: 50%, Requests: 24%, Dependencies: 19%
+ 22.  uipath-cm-platform.exchange-sync                        3305.27      EUR 5155.24     1  Dependencies: 82%, Traces: 16%, Metrics: 2%
+ 23.  shared                                                  2824.10      EUR 4838.52    16  Dependencies: 59%, Metrics: 22%, Requests: 12%
+ 24.  license-accountant                                      3035.50      EUR 4795.96    22  Traces: 46%, Requests: 33%, Exceptions: 13%
+ 25.  UiPath.LLMOps.TaskRunner                                1680.13      EUR 4726.32    16  Dependencies: 93%, Traces: 6%, Requests: 0%
+ 26.  default.mls-cv-worker                                   2701.45      EUR 4551.23     1  Dependencies: 76%, Requests: 20%, Metrics: 3%
+ 27.  Web                                                     1130.22      EUR 4513.02     1  Traces: 68%, Dependencies: 25%, Requests: 6%
+ 28.  studioweb-backend                                       3043.25      EUR 4504.52     1  Dependencies: 50%, Traces: 33%, Requests: 13%
+ 29.  du-events                                               2279.38      EUR 3924.93     1  Requests: 54%, Traces: 35%, Metrics: 7%
+ 30.  apollo                                                  2487.03      EUR 3859.22     1  Dependencies: 67%, Traces: 21%, Exceptions: 7%
+ 31.  scp                                                     1843.70      EUR 3771.46    23  Dependencies: 83%, Requests: 11%, Metrics: 5%
+ 32.  du-storage                                              1967.05      EUR 3369.95     1  Requests: 95%, Traces: 2%, Metrics: 2%
+ 33.  default.du-shim                                         1684.02      EUR 2935.91     1  Dependencies: 58%, Requests: 39%, Traces: 2%
+ 34.  tenant-service                                          1778.51      EUR 2930.03     1  Dependencies: 62%, Requests: 20%, Traces: 16%
+ 35.  studioweb-frontend                                      1805.58      EUR 2887.47     1  Dependencies: 57%, Traces: 41%, Exceptions: 1%
+ 36.  uipath-cm-platform.predict-async-processor              1451.87      EUR 2877.94     1  Dependencies: 96%, Metrics: 4%, Traces: 0%
+ 37.  insights-mon-pub-traces-fn                               707.52      EUR 2847.83    13  Traces: 82%, Requests: 16%, Dependencies: 1%
+ 38.  at                                                      1526.53      EUR 2842.11    31  Dependencies: 70%, Requests: 13%, Traces: 12%
+ 39.  folder-auth                                             1823.44      EUR 2815.74    20  Dependencies: 75%, Requests: 23%, Metrics: 1%
+ 40.  mbs-mb                                                  1555.27      EUR 2539.93    21  Dependencies: 45%, Metrics: 19%, Requests: 18%
+------------------------------------------------------------------------------------------------------------------------
+
+NORMALIZATION RULES:
+- Hyphens, underscores, dots tokenized; tokens matching one of the following are stripped:
+  Environments: prd, prod, production, stg, staging, stage, alp, alpha, dev, test, qa, canary, nst, sandbox, beta, paid, gxp, automationsuite, localhost, localdev, betap, gxpp, prdp, alphap, stgp
+  Region (short): ne, we, eus, eus2, wus, wus2, cus, jp, jaea, jaw, cae, cace, sea, soas, ...
+  Region (full): eastus, westeurope, northeurope, japaneast, southeastasia, ...
+  Pure numeric tokens (01, 02, 0, 1) and v\d+ version markers
+  Trailing display-region suffix (" North Europe", " East US 2", etc.)
+
+See step15_normalization_map.csv for raw → normalized mapping (audit trail).
